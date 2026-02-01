@@ -1,0 +1,44 @@
+# Default configuration for breast cancer classification
+# Optimized for high accuracy
+
+data:
+  data_dir: data/processed
+  train_split: train
+  val_split: validation
+  test_split: test
+  image_size: 224
+  num_workers: 0  # Use 0 for Windows compatibility
+
+model:
+  # Best models in order: efficientnet_b0, resnet50, resnet18, vit_b16
+  model_name: efficientnet_b0
+  num_classes: 2
+  pretrained: true
+  dropout_rate: 0.3  # Increased for better regularization
+
+training:
+  batch_size: 32  # Larger batch for stable training
+  num_epochs: 15  # More epochs for convergence
+  learning_rate: 0.0001  # Lower LR for pretrained models
+  weight_decay: 0.0001
+  warmup_epochs: 2
+  seed: 42
+  device: cpu  # Use CPU (change to cuda if GPU available)
+  label_smoothing: 0.1  # Label smoothing for better generalization
+  early_stopping_patience: 5  # Stop if no improvement
+
+augmentation:
+  enabled: true
+  horizontal_flip: 0.5
+  vertical_flip: 0.5
+  rotation: 30  # Increased rotation
+  brightness: 0.2
+  contrast: 0.2
+  color_jitter: 0.1  # Added color jitter
+  gaussian_blur: 0.1  # Added blur augmentation
+
+# Logging
+log_dir: logs
+checkpoint_dir: models
+exp_name: breast_cancer_clf_v2
+save_interval: 3
